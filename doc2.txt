@@ -1,0 +1,2 @@
+A search engine uses an inverted index to map words to documents quickly.
+Ranking search results by relevance and term frequency improves user experience in search systems.

@@ -1,0 +1,2 @@
+Java is a popular programming language used for backend systems, data structures, and algorithms.
+Learning data structures like queues, stacks, linked lists, and heaps helps write fast search and ranking code.
