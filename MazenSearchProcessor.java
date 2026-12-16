@@ -26,7 +26,10 @@ public class MazenSearchProcessor {
     private final DocumentCollection documentCollection;
 
     // Req 4: FIFO queue for incoming search queries
-    private final Queue<String> queryQueue = new LinkedList<>();
+    private final Deque<String> queryQueue = new ArrayDeque<>();
+
+    // Separate LIFO stack for undoing pending query enqueues
+    private final Deque<String> queueUndoStack = new ArrayDeque<>();
 
     // Req 3: LIFO stack for undoing recent searches
     private final Stack<SearchRecord> undoStack = new Stack<>();
@@ -53,12 +56,25 @@ public class MazenSearchProcessor {
         return new File(doc.getPath()).getName();
     }
 
-    // Req 4: Enqueue normalized non-empty query
+    // Req 4: Enqueue normalized non-empty query and record it in queueUndoStack
     public void enqueueQuery(String query) {
         if (query == null || query.isBlank()) {
             return;
         }
-        queryQueue.offer(query.trim());
+        String normalized = query.trim();
+        queryQueue.offerLast(normalized);
+        queueUndoStack.push(normalized);
+    }
+
+    // Undo the most recent pending query enqueue if it hasn't been processed yet
+    public String undoEnqueue() {
+        while (!queueUndoStack.isEmpty()) {
+            String lastAdded = queueUndoStack.pop();
+            if (queryQueue.removeLastOccurrence(lastAdded)) {
+                return lastAdded;
+            }
+        }
+        return null;
     }
 
     public int getPendingQueriesCount() {
@@ -72,7 +88,7 @@ public class MazenSearchProcessor {
     // Req 4 & Req 6: Process next query in FIFO order and return Top-5 ranked
     // results
     public SearchRecord processNextQuery() {
-        String query = queryQueue.poll();
+        String query = queryQueue.pollFirst();
         if (query == null) {
             return null;
         }

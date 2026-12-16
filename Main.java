@@ -27,6 +27,7 @@ public class Main {
             System.out.println("6. History Forward");
             System.out.println("7. Show History");
             System.out.println("8. Show Pending Queue");
+            System.out.println("9. Undo Last Pending Enqueue (Queue)");
             System.out.println("0. Exit & Save Metadata");
             System.out.print("Choose: ");
 
@@ -95,6 +96,16 @@ public class Main {
                         System.out.println("Pending queue is empty.");
                     } else {
                         System.out.println("Pending queue: " + pending);
+                    }
+                    break;
+
+                case "9":
+                    String undonePending = processor.undoEnqueue();
+                    if (undonePending == null) {
+                        System.out.println("No pending query to undo.");
+                    } else {
+                        System.out.println("Removed pending query: \"" + undonePending + "\"");
+                        System.out.println("Pending in Queue: " + processor.getPendingQueriesCount());
                     }
                     break;
 
