@@ -26,6 +26,7 @@ public class Main {
             System.out.println("5. History Back");
             System.out.println("6. History Forward");
             System.out.println("7. Show History");
+            System.out.println("8. Show Pending Queue");
             System.out.println("0. Exit & Save Metadata");
             System.out.print("Choose: ");
 
@@ -86,6 +87,15 @@ public class Main {
 
                 case "7":
                     System.out.println("History: " + processor.getAllSearchHistoryQueries());
+                    break;
+
+                case "8":
+                    List<String> pending = processor.getPendingQueries();
+                    if (pending.isEmpty()) {
+                        System.out.println("Pending queue is empty.");
+                    } else {
+                        System.out.println("Pending queue: " + pending);
+                    }
                     break;
 
                 case "0":

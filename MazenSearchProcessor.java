@@ -65,6 +65,10 @@ public class MazenSearchProcessor {
         return queryQueue.size();
     }
 
+    public List<String> getPendingQueries() {
+        return new ArrayList<>(queryQueue);
+    }
+
     // Req 4 & Req 6: Process next query in FIFO order and return Top-5 ranked
     // results
     public SearchRecord processNextQuery() {
