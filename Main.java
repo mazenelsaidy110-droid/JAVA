@@ -6,6 +6,7 @@ public class Main {
     public static void main(String[] args) {
         DocumentCollection collection = new DocumentCollection();
 
+        // Load documents at the beginning
         int loaded = collection.loadFromListFile("documents.txt");
         System.out.println("Documents loaded: " + loaded);
 
@@ -29,6 +30,8 @@ public class Main {
             System.out.print("Choose: ");
 
             String choice = scanner.nextLine().trim();
+            boolean shouldExit = false;
+
             switch (choice) {
                 case "1":
                     System.out.print("Enter search query: ");
@@ -86,14 +89,26 @@ public class Main {
                     break;
 
                 case "0":
-                    boolean saved = collection.saveMetadata("metadata.txt");
-                    System.out.println(saved ? "Metadata saved successfully." : "Saving metadata failed.");
-                    scanner.close();
-                    return;
+                    shouldExit = true;
+                    break;
 
                 default:
                     System.out.println("Invalid choice.");
             }
+
+            if (shouldExit) {
+                break;
+            }
+        }
+
+        scanner.close();
+
+        // Save metadata at the end
+        boolean saved = collection.saveMetadata("metadata.txt");
+        if (saved) {
+            System.out.println("Metadata saved successfully");
+        } else {
+            System.out.println("Saving failed");
         }
     }
 
